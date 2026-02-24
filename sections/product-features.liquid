@@ -1,32 +1,32 @@
-{% if template.name == 'product' %}
-  {% assign features_raw = product.metafields.custom.features.value %}
+{% assign features_raw = product.metafields.custom.features.value %}
 
-  {% if features_raw != blank %}
-    {% assign features_list = features_raw | split: '\n' %}
+{% if features_raw != blank %}
 
-    <section
-      style="
-        background-color: {{ section.settings.bg_color }};
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
-      "
-    >
-      <div class="page-width">
-        <h2>{{ section.settings.heading }}</h2>
+  {% assign features_list = features_raw | split: '|' %}
 
-        <ul>
-          {% for feature in features_list %}
-            {% assign feature_clean = feature | strip %}
-            {% if feature_clean != blank %}
-              <li>{{ feature_clean }}</li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-  {% endif %}
+  <section
+    style="
+      background-color: {{ section.settings.bg_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+  >
+    <div class="page-width">
+      <h2>{{ section.settings.heading }}</h2>
+
+      <ul>
+        {% for feature in features_list %}
+          {% assign feature_clean = feature | strip %}
+          {% if feature_clean != blank %}
+            <li>{{ feature_clean }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+
+    </div>
+  </section>
+
 {% endif %}
-
 {% schema %}
 {
   "name": "Product Features",
