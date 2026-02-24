@@ -1,5 +1,5 @@
 {% if template.name == 'product' %}
-  {% assign features_raw = product.metafields.custom.features %}
+  {% assign features_raw = product.metafields.custom.features.value %}
 
   {% if features_raw != blank %}
     {% assign features_list = features_raw | split: '\n' %}
